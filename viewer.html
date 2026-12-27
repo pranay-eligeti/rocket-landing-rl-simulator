@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2D lander policy viewer</title>
+<style>
+  body { font: 15px system-ui, sans-serif; margin: 2rem auto; max-width: 720px; padding: 0 1rem;
+         background: #0d1220; color: #e6e6e6; }
+  canvas { width: 100%; background: #101626; border: 1px solid #39415a; border-radius: 6px; }
+  label { margin-right: 1rem; }
+  input, select, button { font: inherit; padding: .25rem .5rem; }
+</style>
+</head>
+<body>
+<h1>2D lander policy viewer</h1>
+<p>Educational simulation in made-up units. It does not model or control a real vehicle.</p>
+<form id="form">
+  <label>Policy
+    <select id="policy">
+      <option value="ppo">PPO (trained)</option>
+      <option value="heuristic_tuned">Heuristic (tuned)</option>
+      <option value="heuristic_hand">Heuristic (hand-set)</option>
+      <option value="random">Random</option>
+    </select></label>
+  <label>Scenario seed <input id="seed" type="number" min="0" value="1000000" required></label>
+  <button>Run</button>
+</form>
+<p id="status" role="status">Loading...</p>
+<canvas id="view" width="720" height="520" aria-label="Lander trajectory animation"></canvas>
+<script>
+const canvas = document.getElementById("view"), ctx = canvas.getContext("2d");
+const status = document.getElementById("status");
+let timer = null;
+const px = x => canvas.width / 2 + x * canvas.width / 20;
+const py = y => canvas.height - 40 - y * (canvas.height - 90) / 15;
+
+function draw(episode, index) {
+  const f = episode.frames[index];
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  ctx.fillStyle = "#5a524a";
+  ctx.fillRect(0, py(0), canvas.width, canvas.height - py(0));
+  ctx.fillStyle = "#f0c83c";
+  ctx.fillRect(px(-episode.pad_half_width), py(0) - 3,
+               px(episode.pad_half_width) - px(-episode.pad_half_width), 6);
+  ctx.strokeStyle = "#506496";
+  ctx.beginPath();
+  episode.frames.slice(0, index + 1).forEach(p => ctx.lineTo(px(p.x), py(p.y + 0.3)));
+  ctx.stroke();
+  ctx.save();
+  ctx.translate(px(f.x), py(f.y + 0.45));
+  ctx.rotate(f.theta);
+  ctx.fillStyle = "#ff8c28";
+  const tri = points => { ctx.beginPath(); points.forEach(p => ctx.lineTo(...p)); ctx.fill(); };
+  if (f.main) tri([[-6, 16], [6, 16], [0, 40]]);
+  if (f.side) tri([[-8 * f.side, -12], [-8 * f.side, -5], [-22 * f.side, -9]]);
+  ctx.fillStyle = "#e1e6f0";
+  tri([[-9, 16], [9, 16], [9, -12], [0, -22], [-9, -12]]);
+  ctx.restore();
+  ctx.fillStyle = "#e6e6e6";
+  ctx.font = "14px monospace";
+  ctx.fillText(`t ${(index / 10).toFixed(1)}s  vx ${f.vx.toFixed(2)}  vy ${f.vy.toFixed(2)}  ` +
+               `tilt ${f.theta.toFixed(2)}  fuel ${f.fuel.toFixed(1)}`, 10, 20);
+}
+
+async function run(event) {
+  if (event) event.preventDefault();
+  clearInterval(timer);
+  const query = new URLSearchParams({policy: document.getElementById("policy").value,
+                                     seed: document.getElementById("seed").value});
+  status.textContent = "Simulating...";
+  try {
+    const response = await fetch("/api/episode?" + query);
+    const episode = await response.json();
+    if (!response.ok) throw new Error(episode.error);
+    let index = 0;
+    status.textContent = `Running (wind ${episode.wind.toFixed(2)}, hidden from the policy)`;
+    timer = setInterval(() => {
+      draw(episode, index);
+      if (++index >= episode.frames.length) {
+        clearInterval(timer);
+        status.textContent = `Result: ${episode.outcome.replaceAll("_", " ")}, ` +
+          `reward ${episode.return.toFixed(2)}, wind ${episode.wind.toFixed(2)}`;
+      }
+    }, 50);
+  } catch (error) {
+    status.textContent = "Error: " + error.message;
+  }
+}
+document.getElementById("form").addEventListener("submit", run);
+run();
+</script>
+</body>
+</html>

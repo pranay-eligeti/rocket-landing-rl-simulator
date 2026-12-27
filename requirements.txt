@@ -1,0 +1,5 @@
+-r requirements-ci.txt
+# Training and plots (the committed policy runs without these).
+stable_baselines3==2.9.2
+torch==2.16.0
+matplotlib==3.11.2
