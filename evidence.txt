@@ -1,0 +1,37 @@
+13-rocket-landing
+Python 3.14.6
+> python -B -m unittest discover -v
+test_frozen_evaluation_and_random_baseline (test_demo.LandingTests.test_frozen_evaluation_and_random_baseline) ... ok
+test_nonterminal_update_bootstraps (test_demo.LandingTests.test_nonterminal_update_bootstraps) ... ok
+test_q_update_uses_terminal_reward (test_demo.LandingTests.test_q_update_uses_terminal_reward) ... ok
+test_scenarios_reproducible_and_independent_seed (test_demo.LandingTests.test_scenarios_reproducible_and_independent_seed) ... ok
+test_terminal_rewards (test_demo.LandingTests.test_terminal_rewards) ... ok
+test_training_repeatability_and_real_updates (test_demo.LandingTests.test_training_repeatability_and_real_updates) ... ok
+test_transition_and_episode_length (test_demo.LandingTests.test_transition_and_episode_length) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.219s
+
+OK
+Test exit code: 0
+
+> python -B demo.py
+SIMULATED unitless grid game; no real rocket data, physics, or controller.
+Train episodes: 12000; seed: 13; action RNG: 14
+Learned 63 visited nonterminal states; training block results (with exploration):
+Episodes through | block size | success | mean reward | success bar
+            2000 |       2000 |  15.9% |      -0.823 | ####
+            4000 |       2000 |  25.9% |      -0.628 | ######
+            6000 |       2000 |  33.0% |      -0.486 | ########
+            8000 |       2000 |  41.8% |      -0.312 | ##########
+           10000 |       2000 |  52.9% |      -0.091 | #############
+           12000 |       2000 |  63.8% |       0.126 | ###############
+Held-out scenario seed: 1301; random baseline RNG: 1302; 1200 episodes per policy
+Policy              Landed / total   Success   Mean reward
+Random                131/1200       10.9%        -0.918
+Center heuristic      841/1200       70.1%         0.252
+Learned Q-table       835/1200       69.6%         0.242
+Learned minus Random success: +58.7 percentage points
+Learned minus Center heuristic success: -0.5 percentage points
+Toy benchmark only; results do not transfer to physical flight or safety guarantees.
+Demo exit code: 0
