@@ -1,0 +1,114 @@
+{
+  "seed": 1,
+  "requested_timesteps": 1500000,
+  "n_envs": 8,
+  "net_arch": [
+    64,
+    64
+  ],
+  "learning_rate_initial_linear_decay": 0.001,
+  "n_steps": 512,
+  "batch_size": 256,
+  "n_epochs": 10,
+  "gamma": 0.995,
+  "gae_lambda": 0.95,
+  "ent_coef": 0.01,
+  "clip_range": 0.2,
+  "validation_seed_start": 500000,
+  "validation_episodes": 200,
+  "best_validation_success": 1.0,
+  "best_validation_reward": 12.435888092525197,
+  "wall_seconds": 1733.4,
+  "curve": [
+    {
+      "timesteps": 102400,
+      "success_rate": 0.5,
+      "mean_reward": 2.13554929456845,
+      "seconds": 116.8
+    },
+    {
+      "timesteps": 200704,
+      "success_rate": 0.76,
+      "mean_reward": 7.506175144435859,
+      "seconds": 195.3
+    },
+    {
+      "timesteps": 303104,
+      "success_rate": 0.725,
+      "mean_reward": 6.707005768767861,
+      "seconds": 297.4
+    },
+    {
+      "timesteps": 401408,
+      "success_rate": 0.96,
+      "mean_reward": 11.555793075753943,
+      "seconds": 462.4
+    },
+    {
+      "timesteps": 503808,
+      "success_rate": 0.98,
+      "mean_reward": 11.96630880548254,
+      "seconds": 598.6
+    },
+    {
+      "timesteps": 602112,
+      "success_rate": 0.985,
+      "mean_reward": 12.10083135303261,
+      "seconds": 708.4
+    },
+    {
+      "timesteps": 700416,
+      "success_rate": 0.995,
+      "mean_reward": 12.293241602118233,
+      "seconds": 788.7
+    },
+    {
+      "timesteps": 802816,
+      "success_rate": 1.0,
+      "mean_reward": 12.367576990887393,
+      "seconds": 889.7
+    },
+    {
+      "timesteps": 901120,
+      "success_rate": 0.99,
+      "mean_reward": 12.166098187019257,
+      "seconds": 978.9
+    },
+    {
+      "timesteps": 1003520,
+      "success_rate": 0.995,
+      "mean_reward": 12.257841262766515,
+      "seconds": 1110.7
+    },
+    {
+      "timesteps": 1101824,
+      "success_rate": 0.99,
+      "mean_reward": 12.159246951476486,
+      "seconds": 1222.0
+    },
+    {
+      "timesteps": 1200128,
+      "success_rate": 0.975,
+      "mean_reward": 11.859148832133897,
+      "seconds": 1346.7
+    },
+    {
+      "timesteps": 1302528,
+      "success_rate": 1.0,
+      "mean_reward": 12.42256165695157,
+      "seconds": 1468.5
+    },
+    {
+      "timesteps": 1400832,
+      "success_rate": 1.0,
+      "mean_reward": 12.435888092525197,
+      "seconds": 1586.1
+    },
+    {
+      "timesteps": 1503232,
+      "success_rate": 0.995,
+      "mean_reward": 12.360134887330545,
+      "seconds": 1708.7
+    }
+  ]
+}

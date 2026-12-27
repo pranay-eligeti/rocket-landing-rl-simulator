@@ -1,0 +1,232 @@
+{
+  "eval_seed_start": 1000000,
+  "eval_episodes": 2000,
+  "python": "3.11.18",
+  "numpy": "2.4.6",
+  "environment": {
+    "DT": 0.1,
+    "MAX_STEPS": 300,
+    "GRAVITY": 2.0,
+    "MAIN_ACCEL": 4.5,
+    "TURN_ACCEL": 1.5,
+    "FUEL_CAPACITY": 10.0,
+    "SIDE_BURN": 0.2,
+    "WIND_MAX": 0.4,
+    "GUST_STD": 0.1,
+    "X_LIMIT": 15.0,
+    "Y_LIMIT": 25.0,
+    "TIP_LIMIT": 1.5707963267948966,
+    "PAD_HALF_WIDTH": 1.5,
+    "MAX_VX": 0.5,
+    "MAX_VY": 1.0,
+    "MAX_TILT": 0.15,
+    "MAX_SPIN": 0.3,
+    "LAND_REWARD": 10.0,
+    "CRASH_REWARD": -10.0,
+    "MAIN_COST": 0.005,
+    "SIDE_COST": 0.0005
+  },
+  "committed_policy_training_seed": 2,
+  "committed_policy_selected_by": "best validation success, not evaluation seeds",
+  "policies": {
+    "random": {
+      "episodes": 2000,
+      "successes": 0,
+      "success_rate": 0.0,
+      "success_ci95_wilson": [
+        0.0,
+        0.001917047311437806
+      ],
+      "mean_reward": -12.191413085066861,
+      "mean_reward_ci95_bootstrap": [
+        -12.239864544096335,
+        -12.143653276089914
+      ],
+      "mean_steps": 44.97,
+      "mean_fuel_left": 7.156110000000016,
+      "outcomes": {
+        "crashed": 205,
+        "out_of_bounds": 1795
+      }
+    },
+    "heuristic_hand": {
+      "episodes": 2000,
+      "successes": 1475,
+      "success_rate": 0.7375,
+      "success_ci95_wilson": [
+        0.7177746292634581,
+        0.7563147732636091
+      ],
+      "mean_reward": 6.819034496267183,
+      "mean_reward_ci95_bootstrap": [
+        6.408186775212213,
+        7.218801999322186
+      ],
+      "mean_steps": 146.368,
+      "mean_fuel_left": 1.9257600000000177,
+      "outcomes": {
+        "crashed": 525,
+        "landed": 1475
+      }
+    },
+    "heuristic_tuned": {
+      "episodes": 2000,
+      "successes": 1995,
+      "success_rate": 0.9975,
+      "success_ci95_wilson": [
+        0.9941608466467685,
+        0.9989316912783509
+      ],
+      "mean_reward": 12.445945913119624,
+      "mean_reward_ci95_bootstrap": [
+        12.39730679685366,
+        12.486656675072254
+      ],
+      "mean_steps": 85.0225,
+      "mean_fuel_left": 5.310720000000021,
+      "outcomes": {
+        "crashed": 5,
+        "landed": 1995
+      }
+    },
+    "ppo_seed0": {
+      "episodes": 2000,
+      "successes": 2000,
+      "success_rate": 1.0,
+      "success_ci95_wilson": [
+        0.9980829526885622,
+        1.0
+      ],
+      "mean_reward": 12.491155381512852,
+      "mean_reward_ci95_bootstrap": [
+        12.47931276324464,
+        12.502888046598995
+      ],
+      "mean_steps": 71.8215,
+      "mean_fuel_left": 6.00675000000002,
+      "outcomes": {
+        "landed": 2000
+      }
+    },
+    "ppo_seed1": {
+      "episodes": 2000,
+      "successes": 1994,
+      "success_rate": 0.997,
+      "success_ci95_wilson": [
+        0.9934700848880005,
+        0.9986243700844304
+      ],
+      "mean_reward": 12.399581322482263,
+      "mean_reward_ci95_bootstrap": [
+        12.344535958579197,
+        12.4447285279952
+      ],
+      "mean_steps": 67.851,
+      "mean_fuel_left": 5.7720900000000235,
+      "outcomes": {
+        "crashed": 6,
+        "landed": 1994
+      }
+    },
+    "ppo_seed2": {
+      "episodes": 2000,
+      "successes": 1999,
+      "success_rate": 0.9995,
+      "success_ci95_wilson": [
+        0.9971731374656044,
+        0.9999117322702692
+      ],
+      "mean_reward": 12.48211599767161,
+      "mean_reward_ci95_bootstrap": [
+        12.455258704001803,
+        12.501086319082727
+      ],
+      "mean_steps": 64.061,
+      "mean_fuel_left": 6.416960000000018,
+      "outcomes": {
+        "crashed": 1,
+        "landed": 1999
+      }
+    },
+    "ppo_committed": {
+      "episodes": 2000,
+      "successes": 1999,
+      "success_rate": 0.9995,
+      "success_ci95_wilson": [
+        0.9971731374656044,
+        0.9999117322702692
+      ],
+      "mean_reward": 12.48211599767161,
+      "mean_reward_ci95_bootstrap": [
+        12.455258704001803,
+        12.501086319082727
+      ],
+      "mean_steps": 64.061,
+      "mean_fuel_left": 6.416960000000018,
+      "outcomes": {
+        "crashed": 1,
+        "landed": 1999
+      }
+    }
+  },
+  "vs_tuned_heuristic": {
+    "ppo_seed0": {
+      "success_rate_difference": 0.0025,
+      "ci95_paired_bootstrap": [
+        0.0005,
+        0.005
+      ],
+      "only_first_succeeds": 5,
+      "only_second_succeeds": 0
+    },
+    "ppo_seed1": {
+      "success_rate_difference": -0.0005,
+      "ci95_paired_bootstrap": [
+        -0.004,
+        0.0025
+      ],
+      "only_first_succeeds": 5,
+      "only_second_succeeds": 6
+    },
+    "ppo_seed2": {
+      "success_rate_difference": 0.002,
+      "ci95_paired_bootstrap": [
+        0.0,
+        0.0045
+      ],
+      "only_first_succeeds": 5,
+      "only_second_succeeds": 1
+    },
+    "ppo_committed": {
+      "success_rate_difference": 0.002,
+      "ci95_paired_bootstrap": [
+        0.0,
+        0.0045
+      ],
+      "only_first_succeeds": 5,
+      "only_second_succeeds": 1
+    }
+  },
+  "ppo_across_training_seeds": {
+    "success_rate": {
+      "training_seeds": 3,
+      "mean": 0.9988333333333334,
+      "min": 0.997,
+      "max": 1.0,
+      "ci95_t": [
+        0.9948403183244571,
+        1.0028263483422097
+      ]
+    },
+    "mean_reward": {
+      "training_seeds": 3,
+      "mean": 12.457617567222243,
+      "min": 12.399581322482263,
+      "max": 12.491155381512852,
+      "ci95_t": [
+        12.332248746100955,
+        12.582986388343532
+      ]
+    }
+  }
+}
