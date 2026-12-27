@@ -1,0 +1,59 @@
+{
+  "held_out_seed": 1301,
+  "held_out_episodes": 1200,
+  "optimal_expected_success": 0.69708315625,
+  "optimal_on_held_out": {
+    "successes": 841,
+    "episodes": 1200,
+    "success_rate": 0.7008333333333333,
+    "success_ci95_wilson": [
+      0.6743186464312853,
+      0.726066301639794
+    ]
+  },
+  "center_heuristic": {
+    "successes": 841,
+    "episodes": 1200,
+    "success_rate": 0.7008333333333333,
+    "success_ci95_wilson": [
+      0.6743186464312853,
+      0.726066301639794
+    ]
+  },
+  "q_original_12k": {
+    "train_episodes": 12000,
+    "training_seeds": [
+      13,
+      14,
+      15,
+      16,
+      17
+    ],
+    "success_rates": [
+      0.6958333333333333,
+      0.6308333333333334,
+      0.6466666666666666,
+      0.6433333333333333,
+      0.665
+    ],
+    "mean_success_rate": 0.6563333333333332
+  },
+  "q_visit_count": {
+    "train_episodes": 200000,
+    "training_seeds": [
+      13,
+      14,
+      15,
+      16,
+      17
+    ],
+    "success_rates": [
+      0.7008333333333333,
+      0.7008333333333333,
+      0.7008333333333333,
+      0.7008333333333333,
+      0.7008333333333333
+    ],
+    "mean_success_rate": 0.7008333333333333
+  }
+}
